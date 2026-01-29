@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - videobelajar</title>
+    <link rel="stylesheet" href="../css/register-page.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navigation">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="../Image/Logo-video-belajar.png" alt="videobelajar">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Register Container -->
+    <main class="register-container">
+        <div class="register-card">
+            <!-- Header -->
+            <div class="register-header">
+                <h1 class="register-title">Pendaftaran Akun</h1>
+                <p class="register-subtitle">Yuk, daftarkan akunmu sekarang juga!</p>
+            </div>
+
+            <!-- Form Section -->
+            <div class="register-form-section">
+                <!-- Form -->
+                <form class="register-form">
+                    <!-- Full Name Field -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Nama Lengkap
+                            <span class="required">*</span>
+                        </label>
+                        <div class="form-input-wrapper">
+                            <input type="text" class="form-input" placeholder="" required>
+                        </div>
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            E-Mail
+                            <span class="required">*</span>
+                        </label>
+                        <div class="form-input-wrapper">
+                            <input type="email" class="form-input" placeholder="" required>
+                        </div>
+                    </div>
+
+                    <!-- Phone Number Field -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            No. Hp
+                            <span class="required">*</span>
+                        </label>
+                        <div class="form-phone-wrapper">
+                            <div class="form-kiri">
+                                <!-- Country Code Selector -->
+                                <div class="form-phone-country">
+                                    <div class="country-flag">
+                                        <img src="../Image/icon-indo-flag.png" alt="">
+                                    </div>
+                                </div>
+                                <!-- Phone Code Input -->
+                                <div class="form-phone-code">
+                                    <input type="text" class="form-input" value="+62" readonly>
+                                    <img src="../Image/icon-arrow-down.svg" alt="">
+                                </div>
+                            </div>
+                            <!-- Phone Number Input -->
+                            <div class="form-phone-number">
+                                <input type="tel" class="form-input" placeholder="" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Kata Sandi
+                            <span class="required">*</span>
+                        </label>
+                        <div class="form-input-wrapper">
+                            <input type="password" class="form-input" id="password" placeholder="" required>
+                            <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+                                <img src="../Image/icon-eye-off.png" alt="">
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password Field -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Konfirmasi Kata Sandi
+                            <span class="required">*</span>
+                        </label>
+                        <div class="form-input-wrapper">
+                            <input type="password" class="form-input" id="confirm-password" placeholder="" required>
+                            <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+                                <img src="../Image/icon-eye-off.png" alt="">
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Forgot Password -->
+                    <div class="form-footer">
+                        <a href="#" class="forgot-password">Lupa Password?</a>
+                    </div>
+
+                    <!-- Submit Buttons -->
+                    <div class="form-buttons">
+                        <button type="submit" class="btn btn-register">Daftar</button>
+                        <button type="button" class="btn btn-login">Masuk</button>
+                    </div>
+                </form>
+
+                <!-- Divider -->
+                <div class="register-divider">
+                    <span class="divider-text">atau</span>
+                </div>
+
+                <!-- Google Register -->
+                <button type="button" class="btn btn-google">
+                    <img src="../Image/icon-google.png" alt="">
+                    <span>Daftar dengan Google</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Toggle password visibility for password field
+        const toggleButtons = document.querySelectorAll('.toggle-password');
+        toggleButtons.forEach((button, index) => {
+            button.addEventListener('click', function() {
+                const passwordInput = index === 0 ? document.getElementById('password') : document.getElementById('confirm-password');
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+            });
+        });
+    </script>
+</body>
+</html>
